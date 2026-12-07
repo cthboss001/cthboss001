@@ -41,7 +41,6 @@ Currently writing a **thesis in AI/Data Science**.
 
 | Project | Description |
 |---|---|
-| **[Telos](https://mytelos.space)** | Local-first goal tracker and calm workspace with an installable PWA and Chrome/Edge/Firefox focus extension. React 19, TypeScript, Vite, Three.js and IndexedDB (Dexie) on Cloudflare Pages. A zero-dependency engine runs a Kalman filter, Earned Schedule and closed-form MINMAX allocation so AI never sets a number or status. Runs WebGPU Kokoro TTS and MediaPipe face detection locally, backed by **2,730 tests** and **67 ADRs**. |
 | **[Thunder](https://www.thunderchat.tech)** | Invite-only messaging platform my friends and I use every day. NestJS REST and Socket.IO backend, Next.js web client and a native Kotlin Android client on one shared contract. Server-side sequence numbers with gap-fill on reconnect, WebRTC voice and video calls with a TURN fallback for carrier NAT, and voice notes transcoded with ffmpeg so they play on iOS. |
 | **[Forum BD](https://forumbd.online)** | Community forum for Bangladesh, live with members. TanStack Start (SSR), React 19 and Supabase Postgres. Authorization is enforced by row-level security on every public table, and sign-in limits are keyed on a hash of IP and device fingerprint, so raw IPs never reach the database. |
 | **[texAi](https://github.com/cthboss001/texai)** | Windows tray app that rewrites selected text in place with a local Ollama model: select text in any app, press Ctrl+Alt+G, and the selection is replaced. C#, .NET 8, WPF and Win32 hotkeys. The clipboard is restored after every rewrite and text never leaves the machine. v2.0.3 released. |
@@ -53,7 +52,7 @@ Currently writing a **thesis in AI/Data Science**.
 | **Fuel Quota Demo** | Bangladesh fuel distribution visualizer built with React. |
 | **OS Lab Series** | Bash scripting, a terminal clock, and FCFS scheduling in C. |
 
-Telos, Thunder, Forum BD, IntCart and RetinaRest are private repositories; source is shared on request.
+Thunder, Forum BD, IntCart and RetinaRest are private repositories; source is shared on request.
 
 ---
 

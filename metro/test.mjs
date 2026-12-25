@@ -35,17 +35,17 @@ test('README points only at images that exist, and uses all of them', () => {
   assert.deepEqual([...used].sort(), images.map(([f]) => f).sort());
 });
 
-test('headline numbers equal the sum of their own series', () => {
-  const sum = (rows) => rows.reduce((n, r) => n + r[1], 0);
-  assert.equal(sum(data.contributions.weeks), data.contributions.total);
-  assert.ok(readme.includes(`<!--retinarest-releases-->${data.releases.retinarest.count}<!--/-->`));
+test('the headline number equals the sum of its own series', () => {
+  assert.equal(data.contributions.days.reduce((a, b) => a + b, 0), data.contributions.total);
+  const chart = read('metro/out/activity-wide-dark.svg');
+  assert.ok(chart.includes(`>${data.contributions.total.toLocaleString('en-US')}<`));
 });
 
 test('markup survives the GitHub renderer', () => {
-  // A linked <picture> must span lines, and a line that opens with a comment
-  // becomes an HTML block whose markdown links are printed raw.
-  assert.doesNotMatch(readme, /<a [^>]*><picture>/);
-  assert.doesNotMatch(readme, /^<!--/m);
+  // A linked <picture> falls apart unless an HTML block such as <p> holds it,
+  // and whitespace inside the link shows up as a stray underline.
+  for (const block of readme.split(/\n\n+/)) if (block.includes('<picture>')) assert.match(block, /^\s*<p align/);
+  for (const [link] of readme.matchAll(/<a [^>]*><picture>.*?<\/a>/gs)) assert.doesNotMatch(link, />\s+</);
 });
 
 test('the same data gives the same bytes', () => {

@@ -19,7 +19,7 @@ const github = (path) => getJson(`https://api.github.com${path}`, { headers: aut
 
 async function contributions() {
   const query = `{user(login:"${LOGIN}"){contributionsCollection{contributionCalendar{
-    totalContributions weeks{firstDay contributionDays{contributionCount}}}}}}`;
+    totalContributions weeks{contributionDays{date contributionCount}}}}}}`;
   const body = await getJson('https://api.github.com/graphql', {
     method: 'POST', headers: auth, body: JSON.stringify({ query }),
   });
@@ -30,7 +30,9 @@ async function contributions() {
   if (cal.totalContributions < (old.contributions?.total ?? 0) / 2) throw new Error('total halved');
   return {
     total: cal.totalContributions,
-    weeks: cal.weeks.map((w) => [w.firstDay, w.contributionDays.reduce((n, d) => n + d.contributionCount, 0)]),
+    // One count per day, in date order. The calendar's first day fixes every date.
+    start: cal.weeks[0].contributionDays[0].date,
+    days: cal.weeks.flatMap((w) => w.contributionDays.map((d) => d.contributionCount)),
   };
 }
 

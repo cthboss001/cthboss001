@@ -1,0 +1,3 @@
+metro/out/*.svg text eol=lf
+metro/data.json text eol=lf
+README.md text eol=lf

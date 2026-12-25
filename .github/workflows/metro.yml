@@ -1,0 +1,31 @@
+name: Redraw the metro map
+
+on:
+  schedule:
+    - cron: "0 2 * * 1" # Monday 08:00 in Dhaka
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  redraw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node metro/fetch.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: node metro/build.mjs
+      - run: node --test metro/test.mjs
+      - name: Commit only when a number moved
+        run: |
+          git add README.md metro
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: redraw charts from this week's data"
+          git push
